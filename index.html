@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary Meta Tags -->
+    <title>مؤسسة لؤلؤة العمدة | رائدة صناعة المنظفات المتطورة منذ 1994</title>
+    <meta name="title" content="مؤسسة لؤلؤة العمدة | رائدة صناعة المنظفات المتطورة منذ 1994">
+    <meta name="description" content="مؤسسة لؤلؤة العمدة للمنظفات المتطورة بمدينة زفتى. خبرة أكثر من 25 عاماً في تصنيع فلاش لؤلؤة العمدة الأصلي والمنظفات الصناعية بجودة ISO 9001.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0b3a6f; /* Deep Blue */
+            --accent: #d4af37;  /* Gold */
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --whatsapp-green: #25D366;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 15px 35px rgba(11, 58, 111, 0.1);
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 50%, #b38728 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--white); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Utility */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+
+        /* Floating WA */
+        .wa-floating {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--whatsapp-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 9999;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .wa-floating:hover { transform: scale(1.1) rotate(10deg); }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            box-shadow: var(--shadow);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 65px;
+            transition: var(--transition);
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            transition: var(--transition);
+            font-size: 1rem;
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .mobile-toggle { display: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: var(--primary);
+            overflow: hidden;
+            color: var(--white);
+            padding-top: 90px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(11, 58, 111, 0.9) 0%, rgba(11, 58, 111, 0.6) 100%), 
+                        url('https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+            gap: 50px;
+        }
+
+        .hero-text { flex: 1.2; }
+        .hero-text h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 900; line-height: 1.3; margin-bottom: 25px; }
+        .hero-text p { font-size: 1.3rem; margin-bottom: 40px; opacity: 0.9; border-right: 5px solid var(--accent); padding-right: 25px; }
+
+        .hero-image { flex: 0.8; text-align: center; position: relative; }
+        .hero-image img { 
+            max-width: 100%; 
+            filter: drop-shadow(0 20px 50px rgba(0,0,0,0.3));
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; }
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .btn-gold { background: var(--gold-gradient); color: var(--primary); box-shadow: 0 10px 25px rgba(191, 149, 63, 0.4); }
+        .btn-gold:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(191, 149, 63, 0.6); }
+
+        .btn-white { background: var(--white); color: var(--primary); }
+        .btn-white:hover { background: var(--light-gray); transform: translateY(-5px); }
+
+        /* Featured Product */
+        .featured-box {
+            background: var(--light-gray);
+            border-radius: 40px;
+            padding: 80px;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fb-image { flex: 1; text-align: center; }
+        .fb-image img { 
+            width: 100%;
+            max-width: 500px; 
+            border-radius: 20px; 
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.1)); 
+        }
+
+        .fb-content { flex: 1.5; }
+        .fb-content h2 { font-size: 2.8rem; color: var(--primary); margin-bottom: 20px; font-weight: 900; }
+        .fb-content p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 35px; }
+
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px; }
+        .product-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 35px;
+            text-align: center;
+            border: 1px solid #edf2f7;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            overflow: hidden;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--accent); }
+        
+        .p-image-container {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .p-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .product-card:hover .p-image-container img { transform: scale(1.1); }
+
+        .product-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--primary); font-weight: 700; }
+        .product-card p { font-size: 1rem; color: var(--text-muted); margin-bottom: 25px; min-height: 50px; }
+
+        /* Factory Section */
+        .factory-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 50px; }
+        .gallery-item {
+            height: 280px; background: #e2e8f0; border-radius: 25px;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(transparent, var(--primary));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Warning Section */
+        .warning-strip {
+            background: #fffbe6;
+            border: 2px solid #ffe58f;
+            border-radius: 25px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-top: 80px;
+        }
+        .warning-icon { font-size: 4rem; color: #faad14; }
+
+        /* Contact Section */
+        .contact-wa-box {
+            background: var(--primary);
+            color: white;
+            border-radius: 40px;
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .wa-btns { display: flex; justify-content: center; gap: 30px; margin-top: 50px; flex-wrap: wrap; }
+        .wa-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 350px;
+            transition: var(--transition);
+        }
+        .wa-card:hover { background: rgba(255,255,255,0.1); border-color: var(--accent); transform: translateY(-5px); }
+        .wa-card i { font-size: 3rem; color: var(--whatsapp-green); margin-bottom: 20px; }
+        .wa-card h4 { font-size: 1.3rem; margin-bottom: 10px; }
+        .wa-card p { font-size: 1.5rem; font-weight: 900; margin-bottom: 25px; letter-spacing: 1px; }
+
+        /* Footer */
+        footer { background: #0a192f; color: rgba(255,255,255,0.6); padding: 80px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+        .footer-logo img { height: 70px; margin-bottom: 25px; }
+        .footer-links h5 { color: white; font-size: 1.2rem; margin-bottom: 25px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 15px; }
+        .footer-links a { color: inherit; text-decoration: none; transition: var(--transition); }
+        .footer-links a:hover { color: var(--accent); padding-right: 10px; }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; font-size: 0.9rem; }
+
+        @media (max-width: 992px) {
+            .hero-container { flex-direction: column; text-align: center; }
+            .hero-text p { border-right: none; border-bottom: 5px solid var(--accent); padding-right: 0; padding-bottom: 20px; }
+            .btn-group { justify-content: center; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .featured-box { flex-direction: column; padding: 40px; }
+            .fb-image img { max-width: 100%; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/201016712816" class="wa-floating" title="تواصل معنا عبر واتساب">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo-box">
+                    <img src="https://i.ibb.co/kVDvWtr9/logo.png" alt="شعار لؤلؤة العمدة" class="logo-img">
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#hero">الرئيسية</a></li>
+                    <li><a href="#featured">المنتج المتميز</a></li>
+                    <li><a href="#products">منتجاتنا</a></li>
+                    <li><a href="#factory">المصنع</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+
+                <div class="mobile-toggle" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+            <div class="hero-text reveal">
+                <h1>مؤسسة <span style="color:var(--accent)">لؤلؤة العمدة</span> للمنظفات المتطورة</h1>
+                <p>خبرة أكثر من 25 عاماً في صناعة المنظفات الصناعية والمنزلية منذ عام 1994. نضع معايير الجودة العالمية في كل عبوة.</p>
+                <div class="btn-group">
+                    <a href="#products" class="btn btn-gold">
+                        استكشف منتجاتنا <i class="fas fa-shopping-basket"></i>
+                    </a>
+                    <a href="https://wa.me/201016712816" class="btn btn-white" target="_blank">
+                        تواصل عبر واتساب <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image reveal">
+                <img src="https://i.ibb.co/zTGCFwbB/flash.png" alt="فلاش لؤلؤة العمدة">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Product Section -->
+    <section id="featured" class="section-padding">
+        <div class="container">
+            <div class="featured-box reveal">
+                <div class="fb-image">
+                    <img src="https://i.postimg.cc/J0PRMC89/anfwjrafyk.png" alt="فلاش لؤلؤة العمدة إنفوجرافيك">
+                </div>
+                <div class="fb-content">
+                    <span style="color:var(--accent); font-weight: 800; letter-spacing: 2px;">المنتج رقم #1</span>
+                    <h2>فلاش لؤلؤة العمدة</h2>
+                    <p>منظف ومطهر قوي متعدد الاستخدامات، صُمم خصيصاً لإزالة الصدأ والأملاح والرواسب الكلسية الصعبة وتنظيف الحمامات والأحواض بكفاءة لا تضاهى. الخيار الأول لكل بيت ومنشأة تبحث عن النظافة المطلقة.</p>
+                    <a href="https://wa.me/201016712816" class="btn btn-gold" target="_blank">
+                        طلب توزيع الآن <i class="fas fa-truck-loading"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section id="products" class="section-padding" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 style="font-size: 2.5rem; color: var(--primary); font-weight: 900;">منتجاتنا المتطورة</h2>
+                <p style="color: var(--text-muted);">نقدم باقة متنوعة من حلول التنظيف التي تضمن لك بيئة صحية ونظيفة</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- الصابون السائل -->
+                <div class="product-card reveal">
+                    <div class="p-image-container">
+                        <img src="https://i.postimg.cc/sDdLDN1C/sabwn-sayl.png" alt="الصابون السائل">
+                    </div>
+                    <h3>الصابون السائل</h3>
+                    <p>قوة مضاعفة في نسف الدهون ورغوة كثيفة مع حماية تامة للأيدي.</p>
+                    <a href="https://wa.me/201016712816" class="btn btn-white" style="border: 1px solid var(--accent);">طلب توزيع</a>
+                </div>
+
+                <!-- منظفات الأرضيات -->
+                <div class="product-card reveal" style="transition-delay: 0.1s;">
+                    <div class="p-image-container">
+                        <img src="https://i.postimg.cc/25zLxr64/mnzfat-alardyat.png" alt="منظفات الأرضيات">
+                    </div>
+                    <h3>منظفات الأرضيات</h3>
+                    <p>تعقيم كامل ولمعان براق مع روائح عطرية منعشة تدوم طويلاً.</p>
+                    <a href="https://wa.me/201016712816" class="btn btn-white" style="border: 1px solid var(--accent);">طلب توزيع</a>
+                </div>
+
+                <!-- منتجات العناية بالمنزل -->
+                <div class="product-card reveal" style="transition-delay: 0.2s;">
+                    <div class="p-image-container">
+                        <img src="https://i.postimg.cc/h4HkQGy8/mntjat-alʿnayt-balmnzl.png" alt="منتجات العناية بالمنزل">
+                    </div>
+                    <h3>منتجات العناية بالمنزل</h3>
+                    <p>باقة متكاملة من ملمعات الزجاج ومطهرات الأسطح ومعطرات الجو.</p>
+                    <a href="https://wa.me/201016712816" class="btn btn-white" style="border: 1px solid var(--accent);">طلب توزيع</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Factory Section -->
+    <section id="factory" class="section-padding">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 style="font-size: 2.5rem; color: var(--primary); font-weight: 900;">من داخل مصنعنا</h2>
+                <p>نعتمد على أحدث تكنولوجيا خطوط الإنتاج لضمان الدقة والجودة في كل عبوة ننتجها.</p>
+            </div>
+
+            <div class="factory-gallery">
+                <div class="gallery-item reveal">
+                    <img src="https://i.postimg.cc/PfZ6cQyD/khtwt-alantaj-alhdytht.png" alt="خطوط الإنتاج الحديثة">
+                    <div class="gallery-overlay">خطوط الإنتاج الحديثة</div>
+                </div>
+                <div class="gallery-item reveal" style="transition-delay: 0.1s;">
+                    <img src="https://i.postimg.cc/dVnN6QBW/makynat-altʿbyt-alalyt.png" alt="ماكينات التعبئة الآلية">
+                    <div class="gallery-overlay">ماكينات التعبئة الآلية</div>
+                </div>
+                <div class="gallery-item reveal" style="transition-delay: 0.2s;">
+                    <img src="https://i.postimg.cc/1RNTSQmQ/byyt-altsnyʿ-almttwrt.png" alt="بيئة التصنيع المتطورة">
+                    <div class="gallery-overlay">بيئة التصنيع المتطورة</div>
+                </div>
+            </div>
+
+            <div class="warning-strip reveal">
+                <div class="warning-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <div class="warning-text">
+                    <h3 style="color: #856404; font-weight: 900;">احذروا المنتجات المقلدة</h3>
+                    <p>لضمان سلامتكم وفاعلية التنظيف، تأكد دائماً أن المنتج الأصلي صادر عن <strong>مؤسسة لؤلؤة العمدة للمنظفات المتطورة</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" style="background: var(--light-gray);">
+        <div class="container">
+            <div class="contact-wa-box reveal">
+                <h2 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 20px;">تواصل مباشر عبر واتساب</h2>
+                <div class="wa-btns">
+                    <div class="wa-card reveal">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>مكتب المدير العام</h4>
+                        <p dir="ltr">01001302928</p>
+                        <a href="https://wa.me/201001302928" class="btn btn-gold" target="_blank">مراسلة الإدارة</a>
+                    </div>
+                    <div class="wa-card reveal" style="transition-delay: 0.1s;">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>قسم المبيعات والتوزيع</h4>
+                        <p dir="ltr">01016712816</p>
+                        <a href="https://wa.me/201016712816" class="btn btn-gold" target="_blank">تواصل مع المبيعات</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">
+                    <img src="https://i.ibb.co/kVDvWtr9/logo.png" alt="Footer Logo">
+                    <p>مؤسسة لؤلؤة العمدة، ربع قرن من التميز في قلب مدينة زفتى، محافظة الغربية.</p>
+                </div>
+                <div class="footer-links">
+                    <h5>روابط سريعة</h5>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#featured">المنتج المتميز</a></li>
+                        <li><a href="#products">المنتجات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h5>العنوان</h5>
+                    <p>محافظة الغربية – مدينة زفتى</p>
+                    <p>بجوار مسجد الحاجة حكمت</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; <span id="year"></span> مؤسسة لؤلؤة العمدة للمنظفات المتطورة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            header.classList.toggle('scrolled', window.scrollY > 80);
+        });
+
+        function toggleMenu() {
+            const nav = document.querySelector('.nav-links');
+            const isFlex = nav.style.display === 'flex';
+            nav.style.display = isFlex ? 'none' : 'flex';
+            if (!isFlex) {
+                Object.assign(nav.style, {
+                    position: 'absolute', top: '90px', left: '0', width: '100%',
+                    background: 'white', flexDirection: 'column', padding: '20px', textAlign: 'center'
+                });
+            }
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
